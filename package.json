@@ -1,0 +1,28 @@
+{
+  "name": "electron-ts-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "clean": "rimraf dist",
+    "build:main": "tsc -p tsconfig.json",
+    "build:renderer": "vite build",
+    "build": "npm run clean && npm run build:main && npm run build:renderer",
+    "tsc:watch": "tsc -w -p tsconfig.json",
+    "vite:dev": "vite",
+    "start:electron": "wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .",
+    "dev": "npm-run-all -p tsc:watch vite:dev start:electron"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "cross-env": "^7.0.3",
+    "electron": "^31.6.1",
+    "npm-run-all": "^4.1.5",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.8",
+    "wait-on": "^7.0.1"
+  }
+}
+
